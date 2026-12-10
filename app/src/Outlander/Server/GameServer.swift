@@ -30,15 +30,35 @@ class GameServer {
         self.callback = callback
     }
 
-    func connect(host: String, port: UInt16, key: String) {
-        connection = "\(key)\r\n/FE:STORMFRONT /VERSION:1.0.26 /P:OSX /XML\r\n"
+    /// - Parameters:
+    ///   - key: the login key to send, followed by the frontend string.
+    ///     Pass nil to send no handshake at all, for a session that is
+    ///     already logged in (a headless Lich session's detachable client
+    ///     port), where both lines would otherwise reach the game as typed
+    ///     commands.
+    ///   - announcePid: with no key, tell Lich Outlander's process id so it
+    ///     can bring this window back into focus. Only meaningful when Lich
+    ///     runs on this machine.
+    func connect(host: String, port: UInt16, key: String?, announcePid: Bool = false) {
+        if let key {
+            connection = "\(key)\r\n/FE:STORMFRONT /VERSION:1.0.26 /P:OSX /XML\r\n"
+            matchedToken = false
+        } else {
+            // Lich consumes this line itself; it is never sent to the game.
+            connection = announcePid ? "SET_FRONTEND_PID \(ProcessInfo.processInfo.processIdentifier)\r\n" : ""
+            // A headless session is past the login prompt, so do not wait
+            // for "GSw" or answer it with a blank line.
+            matchedToken = true
+        }
 
         socket = Socket({ [weak self] state in
             switch state {
             case .connected:
                 self?.callback?(.connected)
-                if let connection = self?.connection {
+                if let connection = self?.connection, !connection.isEmpty {
                     self?.socket?.writeAndReadToNewline(connection)
+                } else {
+                    self?.socket?.readToNewline()
                 }
 
             case let .data(data, str, _):

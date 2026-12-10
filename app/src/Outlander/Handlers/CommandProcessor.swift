@@ -46,6 +46,7 @@ class CommandProcesssor {
         PrintBoxCommandHandler(),
         EpediaCommandHandler(),
         PingCommandHandler(),
+        ConnectCommandHandler(),
     ]
 
     init(_ files: FileSystem, pluginManager: OPlugin) {

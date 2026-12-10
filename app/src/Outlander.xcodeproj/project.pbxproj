@@ -95,7 +95,9 @@
 		7B917E4F276411A300887F95 /* EpediaCommandHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7B917E4E276411A300887F95 /* EpediaCommandHandler.swift */; };
 		7B917E50276411A300887F95 /* EpediaCommandHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7B917E4E276411A300887F95 /* EpediaCommandHandler.swift */; };
 		7B917E5227641B9E00887F95 /* PingCommandHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7B917E5127641B9E00887F95 /* PingCommandHandler.swift */; };
+		6531C6511DE44B02E4D61AB2 /* ConnectCommandHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4A7D9A92B4882E880C2253D0 /* ConnectCommandHandler.swift */; };
 		7B917E5327641B9E00887F95 /* PingCommandHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7B917E5127641B9E00887F95 /* PingCommandHandler.swift */; };
+		649056D92BA9B71F8F4E169F /* ConnectCommandHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4A7D9A92B4882E880C2253D0 /* ConnectCommandHandler.swift */; };
 		7B917E5927641E3600887F95 /* SimplePing.h in Sources */ = {isa = PBXBuildFile; fileRef = 7B917E5827641E3600887F95 /* SimplePing.h */; };
 		7B917E5A27641E3600887F95 /* SimplePing.h in Sources */ = {isa = PBXBuildFile; fileRef = 7B917E5827641E3600887F95 /* SimplePing.h */; };
 		7B917E5C27641E5300887F95 /* SimplePing.m in Sources */ = {isa = PBXBuildFile; fileRef = 7B917E5B27641E5300887F95 /* SimplePing.m */; };
@@ -271,7 +273,9 @@
 		F9BCF32422E28F2400C7F7F0 /* Regex.swift in Sources */ = {isa = PBXBuildFile; fileRef = F9BCF32322E28F2400C7F7F0 /* Regex.swift */; };
 		F9BCF32522E28F2400C7F7F0 /* Regex.swift in Sources */ = {isa = PBXBuildFile; fileRef = F9BCF32322E28F2400C7F7F0 /* Regex.swift */; };
 		F9BCF32722E2900B00C7F7F0 /* GameServer.swift in Sources */ = {isa = PBXBuildFile; fileRef = F9BCF32622E2900B00C7F7F0 /* GameServer.swift */; };
+		F45682F4A731F0450869E8ED /* DirectConnection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 480F818FF698F04AE8F4F21C /* DirectConnection.swift */; };
 		F9BCF32822E2900B00C7F7F0 /* GameServer.swift in Sources */ = {isa = PBXBuildFile; fileRef = F9BCF32622E2900B00C7F7F0 /* GameServer.swift */; };
+		B5A22B3D84F26BCBB7A7C3C2 /* DirectConnection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 480F818FF698F04AE8F4F21C /* DirectConnection.swift */; };
 		F9CA20462453AEBB00A92736 /* EchoCommandHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = F9CA20452453AEBB00A92736 /* EchoCommandHandler.swift */; };
 		F9CA20472453AEBB00A92736 /* EchoCommandHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = F9CA20452453AEBB00A92736 /* EchoCommandHandler.swift */; };
 		F9CA2049245C9E2300A92736 /* WindowCommandHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = F9CA2048245C9E2300A92736 /* WindowCommandHandler.swift */; };
@@ -307,6 +311,7 @@
 		F9D36E9322EF76E8008BC6E6 /* GameStream.swift in Sources */ = {isa = PBXBuildFile; fileRef = F9D36E9222EF76E8008BC6E6 /* GameStream.swift */; };
 		F9D36E9422EF76E8008BC6E6 /* GameStream.swift in Sources */ = {isa = PBXBuildFile; fileRef = F9D36E9222EF76E8008BC6E6 /* GameStream.swift */; };
 		F9D36E9722EFC73B008BC6E6 /* GameStreamTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F9D36E9522EFC73B008BC6E6 /* GameStreamTests.swift */; };
+		B86BBB33CA8FC47AEA6AAD03 /* DirectConnectionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 396F7709DA43933E148F9B32 /* DirectConnectionTests.swift */; };
 		F9D36E9922EFF7BB008BC6E6 /* Utilities.swift in Sources */ = {isa = PBXBuildFile; fileRef = F9D36E9822EFF7BB008BC6E6 /* Utilities.swift */; };
 		F9D36E9A22EFF7BB008BC6E6 /* Utilities.swift in Sources */ = {isa = PBXBuildFile; fileRef = F9D36E9822EFF7BB008BC6E6 /* Utilities.swift */; };
 		F9D78D3023A9E3A500FE2343 /* PresetLoader.swift in Sources */ = {isa = PBXBuildFile; fileRef = F9D78D2F23A9E3A500FE2343 /* PresetLoader.swift */; };
@@ -373,6 +378,7 @@
 		7B917E4B2763FF7E00887F95 /* PrintBoxCommandHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrintBoxCommandHandler.swift; sourceTree = "<group>"; };
 		7B917E4E276411A300887F95 /* EpediaCommandHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EpediaCommandHandler.swift; sourceTree = "<group>"; };
 		7B917E5127641B9E00887F95 /* PingCommandHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PingCommandHandler.swift; sourceTree = "<group>"; };
+		4A7D9A92B4882E880C2253D0 /* ConnectCommandHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConnectCommandHandler.swift; sourceTree = "<group>"; };
 		7B917E5827641E3600887F95 /* SimplePing.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SimplePing.h; sourceTree = "<group>"; };
 		7B917E5B27641E5300887F95 /* SimplePing.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = SimplePing.m; sourceTree = "<group>"; };
 		7B917E5E27641E9700887F95 /* SimplePingAdapter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SimplePingAdapter.swift; sourceTree = "<group>"; };
@@ -480,6 +486,7 @@
 		F9BCF32022E28EFB00C7F7F0 /* DataExtensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DataExtensions.swift; sourceTree = "<group>"; };
 		F9BCF32322E28F2400C7F7F0 /* Regex.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Regex.swift; sourceTree = "<group>"; };
 		F9BCF32622E2900B00C7F7F0 /* GameServer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameServer.swift; sourceTree = "<group>"; };
+		480F818FF698F04AE8F4F21C /* DirectConnection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DirectConnection.swift; sourceTree = "<group>"; };
 		F9CA20452453AEBB00A92736 /* EchoCommandHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EchoCommandHandler.swift; sourceTree = "<group>"; };
 		F9CA2048245C9E2300A92736 /* WindowCommandHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WindowCommandHandler.swift; sourceTree = "<group>"; };
 		F9CA204B245CAA9700A92736 /* EventBus.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EventBus.swift; sourceTree = "<group>"; };
@@ -501,6 +508,7 @@
 		F9D36E8E22EAE326008BC6E6 /* NSColorExtensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NSColorExtensions.swift; sourceTree = "<group>"; };
 		F9D36E9222EF76E8008BC6E6 /* GameStream.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameStream.swift; sourceTree = "<group>"; };
 		F9D36E9522EFC73B008BC6E6 /* GameStreamTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameStreamTests.swift; sourceTree = "<group>"; };
+		396F7709DA43933E148F9B32 /* DirectConnectionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DirectConnectionTests.swift; sourceTree = "<group>"; };
 		F9D36E9822EFF7BB008BC6E6 /* Utilities.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Utilities.swift; sourceTree = "<group>"; };
 		F9D78D2F23A9E3A500FE2343 /* PresetLoader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PresetLoader.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -774,6 +782,7 @@
 				F9CA20512466057000A92736 /* Handlers */,
 				F9CA206A2466761B00A92736 /* InMemoryHelpers.swift */,
 				F9D36E9522EFC73B008BC6E6 /* GameStreamTests.swift */,
+				396F7709DA43933E148F9B32 /* DirectConnectionTests.swift */,
 				7B7A80CA2EF76D3300439A34 /* GameStreamTokenizerTests.swift */,
 				F9BCF30022E177E200C7F7F0 /* OutlanderTests.swift */,
 				F98B491F2470B63D000E2D92 /* StreamTokenTests.swift */,
@@ -807,6 +816,7 @@
 				7BCE4A3025C508C200AF0444 /* MapperCommandHandler.swift */,
 				7BAC841A25EA0B4100A6C7D5 /* ParseCommandHandler.swift */,
 				7B917E5127641B9E00887F95 /* PingCommandHandler.swift */,
+				4A7D9A92B4882E880C2253D0 /* ConnectCommandHandler.swift */,
 				F98B4917246FAC25000E2D92 /* PlayCommandHandler.swift */,
 				7B10A66B275C9C40000FEDE8 /* PluginCommandHandler.swift */,
 				7B917E4B2763FF7E00887F95 /* PrintBoxCommandHandler.swift */,
@@ -861,6 +871,7 @@
 			children = (
 				F9BCF30F22E1791900C7F7F0 /* AuthenticationServer.swift */,
 				F9BCF32622E2900B00C7F7F0 /* GameServer.swift */,
+				480F818FF698F04AE8F4F21C /* DirectConnection.swift */,
 				F9D36E9222EF76E8008BC6E6 /* GameStream.swift */,
 				F9BCF31D22E28EC200C7F7F0 /* Socket.swift */,
 			);
@@ -1090,6 +1101,7 @@
 				7BAC841B25EA0B4100A6C7D5 /* ParseCommandHandler.swift in Sources */,
 				F995752524944DBB00A980FC /* MapNode.swift in Sources */,
 				F9BCF32722E2900B00C7F7F0 /* GameServer.swift in Sources */,
+				F45682F4A731F0450869E8ED /* DirectConnection.swift in Sources */,
 				7B228B29273B09D70052610B /* NSViewExtensions.swift in Sources */,
 				7BCBBD22274750CA00219CA0 /* Exceptions.swift in Sources */,
 				7B3B9A162758BDBE0035D731 /* PresetCommandHandler.swift in Sources */,
@@ -1110,6 +1122,7 @@
 				F98B492C2471F38E000E2D92 /* Logger.swift in Sources */,
 				7B27C5B0274B23760095B9BF /* ScriptContext.swift in Sources */,
 				7B917E5227641B9E00887F95 /* PingCommandHandler.swift in Sources */,
+				6531C6511DE44B02E4D61AB2 /* ConnectCommandHandler.swift in Sources */,
 				7B6820472C8BC856009833B3 /* EmulateTextCommandHandler.swift in Sources */,
 				7B917E4C2763FF7E00887F95 /* PrintBoxCommandHandler.swift in Sources */,
 				7BCE4A2725C5011B00AF0444 /* MapLoader.swift in Sources */,
@@ -1154,6 +1167,7 @@
 				F9D36E9A22EFF7BB008BC6E6 /* Utilities.swift in Sources */,
 				7BD711ED276DA016008F6B2B /* LogBuilderTests.swift in Sources */,
 				7B917E5327641B9E00887F95 /* PingCommandHandler.swift in Sources */,
+				649056D92BA9B71F8F4E169F /* ConnectCommandHandler.swift in Sources */,
 				F969A0E6239B2A5E00408CE5 /* GameViewController.swift in Sources */,
 				7B228B102734FDCE0052610B /* SkillExpTests.swift in Sources */,
 				F9CA2076246776E100A92736 /* ClassLoader.swift in Sources */,
@@ -1224,6 +1238,7 @@
 				F9B254072478996D0097C07F /* ProfileWindow.swift in Sources */,
 				F9BCF32222E28EFB00C7F7F0 /* DataExtensions.swift in Sources */,
 				F9D36E9722EFC73B008BC6E6 /* GameStreamTests.swift in Sources */,
+				B86BBB33CA8FC47AEA6AAD03 /* DirectConnectionTests.swift in Sources */,
 				F9CA20472453AEBB00A92736 /* EchoCommandHandler.swift in Sources */,
 				7B228B0A273446550052610B /* LearningRate.swift in Sources */,
 				7BCBBD1E274747D900219CA0 /* ObjC.m in Sources */,
@@ -1254,6 +1269,7 @@
 				F9B253FA247874BE0097C07F /* ProfileConfigLoaderTests.swift in Sources */,
 				7B3B9A1E275B11390035D731 /* SubsCommandHandler.swift in Sources */,
 				F9BCF32822E2900B00C7F7F0 /* GameServer.swift in Sources */,
+				B5A22B3D84F26BCBB7A7C3C2 /* DirectConnection.swift in Sources */,
 				F9CA206124664D4100A92736 /* VariablesLoader.swift in Sources */,
 				7B956B4A2754534600346019 /* ScriptToolbarViewController.swift in Sources */,
 				7B3B9A172758BDBE0035D731 /* PresetCommandHandler.swift in Sources */,
