@@ -48,6 +48,11 @@ class GameViewController: NSViewController, NSWindowDelegate, IUICommandHandler 
 
     var credentials: Credentials?
 
+    /// A direct connection from the launch arguments, made once the profile
+    /// and layout have loaded.
+    var pendingConnection: DirectConnection?
+    var pendingLaunchErrors: [String] = []
+
     var windowLayoutLoader: WindowLayoutLoader?
     var fileSystem: FileSystem?
 
@@ -273,6 +278,12 @@ class GameViewController: NSViewController, NSWindowDelegate, IUICommandHandler 
             self.processWindowCommand(evt.action, window: evt.window)
         }
 
+        gameContext.events2.register(self) { (evt: DirectConnectEvent) in
+            DispatchQueue.main.async {
+                self.connect(to: evt.connection)
+            }
+        }
+
         gameContext.events2.register(self) { (evt: EchoTextEvent) in
             self.logText(evt.text, preset: evt.preset, color: evt.color, mono: evt.mono)
         }
@@ -373,6 +384,7 @@ class GameViewController: NSViewController, NSWindowDelegate, IUICommandHandler 
         gameContext.events2.unregister(self, DummyEvent<EmulatedTextEvent>())
         gameContext.events2.unregister(self, DummyEvent<VariableChangedEvent>())
         gameContext.events2.unregister(self, DummyEvent<WindowCommandEvent>())
+        gameContext.events2.unregister(self, DummyEvent<DirectConnectEvent>())
     }
 
     func windowDidBecomeKey(_: Notification) {
@@ -519,6 +531,16 @@ class GameViewController: NSViewController, NSWindowDelegate, IUICommandHandler 
 
             self.pluginManager?.initialize(host: LocalHost(context: self.gameContext, files: self.fileSystem!))
             self.updateWindowTitle()
+
+            for error in self.pendingLaunchErrors {
+                self.logError("launch arguments: \(error)\n")
+            }
+            self.pendingLaunchErrors = []
+
+            if let connection = self.pendingConnection {
+                self.pendingConnection = nil
+                self.connect(to: connection)
+            }
         }
     }
 
@@ -763,6 +785,18 @@ class GameViewController: NSViewController, NSWindowDelegate, IUICommandHandler 
                 }
             }
         )
+    }
+
+    /// Connects straight to a host and port, skipping the eaccess login.
+    func connect(to connection: DirectConnection) {
+        guard gameServer?.isConnected != true else {
+            logError("already connected to the game\n")
+            return
+        }
+
+        let mode = connection.sendsHandshake ? "" : " (detachable mode, no login key)"
+        logText("Connecting to \(connection.address)\(mode)\n", mono: true)
+        gameServer?.connect(host: connection.host, port: connection.port, key: connection.key, announcePid: connection.isLoopback)
     }
 
     func updateRoom() {

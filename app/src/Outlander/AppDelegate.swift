@@ -46,10 +46,13 @@ class AppDelegate: NSObject, NSApplicationDelegate {
             self.rootUrl = rootUrl
         }
 
-        makeWindow(rootUrl)
+        let launchOptions = LaunchOptions.parse(CommandLine.arguments)
+        makeWindow(rootUrl, launchOptions: launchOptions)
     }
 
-    func makeWindow(_ rootUrl: URL?) {
+    /// - Parameter launchOptions: options from the command line, applied
+    ///   only to the first window (e.g. a frontend launch from Lich).
+    func makeWindow(_ rootUrl: URL?, launchOptions: LaunchOptions? = nil) {
         let bundle = Bundle(for: GameViewController.self)
         let storyboard = NSStoryboard(name: "Game", bundle: bundle)
 
@@ -74,6 +77,15 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         }
 
         ApplicationLoader(LocalFileSystem(controller.gameContext.applicationSettings)).load(controller.gameContext.applicationSettings.paths, context: controller.gameContext)
+
+        if let launchOptions {
+            if let profile = launchOptions.profile {
+                controller.gameContext.applicationSettings.profile.name = profile
+                controller.gameContext.globalVars["profilename"] = profile
+            }
+            controller.pendingConnection = launchOptions.connection
+            controller.pendingLaunchErrors = launchOptions.errors.map(\.message)
+        }
 
         window.contentViewController = controller
         window.delegate = controller
